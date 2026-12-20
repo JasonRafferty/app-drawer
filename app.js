@@ -4,7 +4,7 @@ const APPS = [
   { id: 'simmer', name: 'Simmer', desc: 'Shared recipes and weekly meal plans', image: 'simmer.svg', web: { url: 'https://simmer.jrapp.co.uk' } },
   { id: 'writing-desk', name: 'Writing Desk', desc: 'Wah sends passages, Jason edits them', image: 'writing-desk.png', web: { url: 'https://desk.jrapp.co.uk' } },
   { id: 'stackwise', name: 'Stackwise', desc: 'Quiz: architecture, DNS, DevOps, infra', image: 'stackwise.svg', web: { url: 'https://stackwise.jrapp.co.uk' } },
-  { id: 'audiobookshelf', name: 'Audiobookshelf', logo: 'audiobookshelf.svg', theme: ['#f59e0b', '#c2410c'], home: { url: 'http://192.168.0.35:13378', desc: 'Use this for uploads over 100 MB' } },
+  { id: 'audiobookshelf', name: 'Audiobookshelf', logo: 'audiobookshelf.svg', theme: ['#f59e0b', '#c2410c'], home: { url: 'http://192.168.0.35:13378', desc: 'Use this for uploads over 100 MB' }, web: { url: 'https://audiobooks.jrapp.co.uk', desc: 'Audiobooks and podcasts' } },
   { id: 'jellyfin', name: 'Jellyfin', desc: 'Films and TV library', logo: 'jellyfin.svg', theme: ['#7b4dff', '#2fa6ff'], home: { url: 'http://192.168.0.35:8096' }, web: { url: 'https://jellyfin.jrapp.co.uk', desc: 'Watch from anywhere' } },
   { id: 'pihole', name: 'Pi-hole', desc: 'DNS and network controls', logo: 'pi-hole.svg', home: { url: 'http://192.168.0.35/admin' } },
   { id: 'beszel', name: 'Beszel', desc: 'Server health and metrics', logo: 'beszel.svg', home: { url: 'http://192.168.0.35:8090' }, web: { url: 'https://beszel.jrapp.co.uk' } },
@@ -29,7 +29,6 @@ const FOLDERS = [
     { name: 'Blackjack Game', url: 'https://jasonrafferty.github.io/blackjack-game/', logo: 'blackjack.png' },
     { name: 'Traffic Notifier', url: 'https://jasonrafferty.github.io/traffic-notifier/', glyph: 'cone', theme: ['#60a5fa', '#1d4ed8'] },
     { name: 'Take-Home Calculator', url: 'https://jasonrafferty.github.io/take-home-calculator/', glyph: 'calculator', theme: ['#4ade80', '#15803d'] },
-    { name: 'Audiobookshelf', url: 'https://audiobooks.jrapp.co.uk', logo: 'audiobookshelf.svg' },
     { name: 'Bridge House Invite', url: 'https://bridgehouseinvite.siplyapp.co.uk/', image: 'bridge-house.svg' },
   ] },
 ];
