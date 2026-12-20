@@ -7,7 +7,7 @@ const APPS = [
   { id: 'audiobookshelf', name: 'Audiobookshelf', logo: 'audiobookshelf.svg', theme: ['#f59e0b', '#c2410c'], home: { url: 'http://192.168.0.35:13378', desc: 'Use this for uploads over 100 MB' } },
   { id: 'jellyfin', name: 'Jellyfin', desc: 'Films and TV library', logo: 'jellyfin.svg', theme: ['#7b4dff', '#2fa6ff'], home: { url: 'http://192.168.0.35:8096' }, web: { url: 'https://jellyfin.jrapp.co.uk', desc: 'Watch from anywhere' } },
   { id: 'pihole', name: 'Pi-hole', desc: 'DNS and network controls', logo: 'pi-hole.svg', home: { url: 'http://192.168.0.35/admin' } },
-  { id: 'beszel', name: 'Beszel', desc: 'Server health and metrics', logo: 'beszel.svg', home: { url: 'http://192.168.0.35:8090' } },
+  { id: 'beszel', name: 'Beszel', desc: 'Server health and metrics', logo: 'beszel.svg', home: { url: 'http://192.168.0.35:8090' }, web: { url: 'https://beszel.jrapp.co.uk' } },
   { id: 'portainer', name: 'Portainer', desc: 'Manage Docker containers', logo: 'portainer.svg', home: { url: 'https://192.168.0.35:9443', check: false }, web: { url: 'https://portainer.jrapp.co.uk' } },
   { id: 'cloudflare', name: 'Cloudflare', desc: 'Manage your Cloudflare account', logo: 'cloudflare.svg', home: { url: 'https://dash.cloudflare.com/579bd1d79bb2eab5ff06e1479b504af9/home', check: false }, web: { url: 'https://dash.cloudflare.com/579bd1d79bb2eab5ff06e1479b504af9/home', check: false } },
   { id: 'tutoring', name: 'Tutoring website', desc: 'Jason Rafferty Tutoring', glyph: 'cap', theme: ['#818cf8', '#6d28d9'], web: { url: 'https://jasonrafferty.github.io' } },
