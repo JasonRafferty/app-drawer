@@ -28,3 +28,9 @@ hostname to `http://app-drawer:80`.
 Apps live in the `APPS` list at the top of `app.js`. Give each one a `home` address (on your
 Wi-Fi), a `web` address (works anywhere), or both. The Home / Web switch shows the matching set,
 and apps with both appear in either view. `FEATURED` picks the big tile for each view.
+
+## Fast opening
+
+`sw.js` keeps a copy of the drawer on the phone, so it opens without waiting for the network. The Docker build
+runs `build.sh`, which sets the version from the files' contents, so there are no version numbers to change by hand.
+After a deploy, the new version downloads in the background and shows the next time the drawer is opened.

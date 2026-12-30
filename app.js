@@ -2,7 +2,7 @@
 const APPS = [
   { id: 'tally', name: 'Tally', desc: 'Shared shopping lists and to-dos', image: 'tally.svg', web: { url: 'https://tally.jrapp.co.uk' } },
   { id: 'simmer', name: 'Simmer', desc: 'Shared recipes and weekly meal plans', image: 'simmer.svg', web: { url: 'https://simmer.jrapp.co.uk' } },
-  { id: 'writing-desk', name: 'Writing Desk', desc: 'Wah sends passages, Jason edits them', image: 'writing-desk.png', web: { url: 'https://desk.jrapp.co.uk' } },
+  { id: 'writing-desk', name: 'Writing Desk', desc: 'Wah sends passages, Jason edits them', image: 'writing-desk.webp', web: { url: 'https://desk.jrapp.co.uk' } },
   { id: 'stackwise', name: 'Stackwise', desc: 'Quiz: architecture, DNS, DevOps, infra', image: 'stackwise.svg', web: { url: 'https://stackwise.jrapp.co.uk' } },
   { id: 'knightly', name: 'Knightly', desc: 'Chess game reviews and coach', image: 'knightly.svg', web: { url: 'https://knightly.jrapp.co.uk' } },
   { id: 'audiobookshelf', name: 'Audiobookshelf', logo: 'audiobookshelf.svg', theme: ['#f59e0b', '#c2410c'], home: { url: 'http://192.168.0.35:13378', desc: 'Use this for uploads over 100 MB' }, web: { url: 'https://audiobooks.jrapp.co.uk', desc: 'Audiobooks and podcasts' } },
@@ -27,7 +27,7 @@ const FOLDERS = [
     { name: 'Siply UAT Admin', url: 'https://uat-admin.siplyapp.co.uk', glyph: 'shield', theme: SIPLY, badge: 'UAT' },
   ] },
   { id: 'projects', name: 'Projects', desc: 'Games, tools and source code', mode: 'web', children: [
-    { name: 'Blackjack Game', url: 'https://jasonrafferty.github.io/blackjack-game/', logo: 'blackjack.png' },
+    { name: 'Blackjack Game', url: 'https://jasonrafferty.github.io/blackjack-game/', logo: 'blackjack.webp' },
     { name: 'Traffic Notifier', url: 'https://jasonrafferty.github.io/traffic-notifier/', glyph: 'cone', theme: ['#60a5fa', '#1d4ed8'] },
     { name: 'Take-Home Calculator', url: 'https://jasonrafferty.github.io/take-home-calculator/', glyph: 'calculator', theme: ['#4ade80', '#15803d'] },
     { name: 'Bridge House Invite', url: 'https://bridgehouseinvite.siplyapp.co.uk/', image: 'bridge-house.svg' },
@@ -59,7 +59,7 @@ const status = new Map(); // `${mode}:${id}` for apps, `${mode}:${folderId}:${in
 let mode = readMode();
 let pins = readPins();
 let openFolderId = null;
-document.body.classList.add('preload');
+let started = false;
 
 function readMode() { try { return localStorage.getItem('app-drawer-mode') === 'home' ? 'home' : 'web'; } catch { return 'web'; } }
 function readPins() { try { const saved = JSON.parse(localStorage.getItem('app-drawer-pins') || '[]'); return new Set(Array.isArray(saved) ? saved : []); } catch { return new Set(); } }
@@ -125,7 +125,7 @@ function render() {
   });
   document.body.dataset.mode = mode;
   document.querySelectorAll('[data-set-mode]').forEach((button) => button.setAttribute('aria-checked', String(button.dataset.setMode === mode)));
-  balance(); renderStatus(); checkAll();
+  balance(); renderStatus(); if (started) checkAll();
 }
 
 // Animate a DOM change with the browser's View Transitions API where it exists; otherwise just apply it.
@@ -204,21 +204,6 @@ function balance() {
   if (leftover) stretch(rest.slice(-leftover), cols);
 }
 
-// --- opening sequence: tiles ripple outwards from the big tile ------------------------
-function ripple() {
-  const tiles = [...grid.querySelectorAll('.drawer-item')];
-  if (!tiles.length) return;
-  const origin = (grid.querySelector('.feature') ?? tiles[0]).getBoundingClientRect();
-  const ox = origin.left + origin.width / 2; const oy = origin.top + origin.height / 2;
-  tiles.forEach((tile) => {
-    const r = tile.getBoundingClientRect();
-    const distance = Math.hypot(r.left + r.width / 2 - ox, r.top + r.height / 2 - oy);
-    tile.style.setProperty('--delay', `${100 + distance * 0.16}ms`);
-  });
-  document.body.classList.add('intro');
-  setTimeout(() => document.body.classList.remove('intro'), 900);
-}
-
 // --- live status -----------------------------------------------------------------------
 async function ping(url) { const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), CHECK_TIMEOUT_MS); try { await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal }); return 'up'; } catch { return 'down'; } finally { clearTimeout(timer); } }
 
@@ -240,9 +225,10 @@ function paint(el, state) {
   if (cameOnline) { dot.classList.remove('lit'); void dot.offsetWidth; dot.classList.add('lit'); }
 }
 
-function checkAll() {
+// Main apps first, then the links inside folders.
+async function checkAll() {
   const activeMode = mode;
-  checkedApps(activeMode).forEach(async (app) => {
+  await Promise.all(checkedApps(activeMode).map(async (app) => {
     const key = `${activeMode}:${app.id}`;
     if (!status.has(key)) status.set(key, 'checking');
     const result = await ping(app[activeMode].url);
@@ -250,7 +236,8 @@ function checkAll() {
     if (activeMode !== mode) return;
     paint(grid.querySelector(`[data-item="${app.id}"]`), result);
     renderStatus();
-  });
+  }));
+  if (activeMode !== mode) return;
   foldersFor(activeMode).forEach((folder) => folder.children.forEach(async (child, index) => {
     const key = `${activeMode}:${folder.id}:${index}`;
     if (!status.has(key)) status.set(key, 'checking');
@@ -506,10 +493,15 @@ grid.addEventListener('touchend', (event) => {
 grid.addEventListener('touchcancel', () => { tileTouch = null; cancelHold(); held = false; });
 
 render();
-const fontsReady = document.fonts?.ready ?? Promise.resolve();
-Promise.race([fontsReady, new Promise((resolve) => setTimeout(resolve, 500))]).then(() => {
-  balance();
-  document.body.classList.remove('preload');
-  ripple();
-});
+document.body.classList.add('intro');
+setTimeout(() => document.body.classList.remove('intro'), 400);
+// Let the tiles appear before contacting any services.
+requestAnimationFrame(() => setTimeout(() => { started = true; checkAll(); }, 200));
 setInterval(checkAll, 60_000);
+
+// Keep a copy on the phone so the drawer opens without waiting for the network (built version only).
+if ('serviceWorker' in navigator && !document.querySelector('script[src*="__VERSION__"]')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((registration) => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) registration.update().catch(() => {}); });
+  }).catch(() => {}));
+}
