@@ -4,6 +4,7 @@ const APPS = [
   { id: 'simmer', name: 'Simmer', desc: 'Shared recipes and weekly meal plans', image: 'simmer.svg', web: { url: 'https://simmer.jrapp.co.uk' } },
   { id: 'writing-desk', name: 'Writing Desk', desc: 'Wah sends passages, Jason edits them', image: 'writing-desk.png', web: { url: 'https://desk.jrapp.co.uk' } },
   { id: 'stackwise', name: 'Stackwise', desc: 'Quiz: architecture, DNS, DevOps, infra', image: 'stackwise.svg', web: { url: 'https://stackwise.jrapp.co.uk' } },
+  { id: 'knightly', name: 'Knightly', desc: 'Chess game reviews and coach', image: 'knightly.svg', web: { url: 'https://knightly.jrapp.co.uk' } },
   { id: 'audiobookshelf', name: 'Audiobookshelf', logo: 'audiobookshelf.svg', theme: ['#f59e0b', '#c2410c'], home: { url: 'http://192.168.0.35:13378', desc: 'Use this for uploads over 100 MB' }, web: { url: 'https://audiobooks.jrapp.co.uk', desc: 'Audiobooks and podcasts' } },
   { id: 'jellyfin', name: 'Jellyfin', desc: 'Films and TV library', logo: 'jellyfin.svg', theme: ['#7b4dff', '#2fa6ff'], home: { url: 'http://192.168.0.35:8096' }, web: { url: 'https://jellyfin.jrapp.co.uk', desc: 'Watch from anywhere' } },
   { id: 'pihole', name: 'Pi-hole', desc: 'DNS and network controls', logo: 'pi-hole.svg', home: { url: 'http://192.168.0.35/admin' } },
